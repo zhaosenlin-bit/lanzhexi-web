@@ -1,0 +1,133 @@
+﻿.mars-game { position: relative; min-height: 100vh; color: #fff8ec; padding: 36px 24px 80px; display: flex; flex-direction: column; gap: 22px; max-width: 1200px; margin: 0 auto; font-family: 'Microsoft YaHei', 'PingFang SC', 'Segoe UI', sans-serif; }
+.mars-game > .mars3d-layer { position: absolute; top: 0; left: 0; right: 0; height: 360px; z-index: 0; border-radius: 16px; overflow: hidden; box-shadow: 0 12px 36px rgba(0,0,0,.4); }
+.mars-bg { position: fixed; inset: 0; z-index: -3; background: radial-gradient(circle at 30% 25%, rgba(255,140,60,.28), transparent 45%), radial-gradient(circle at 75% 80%, rgba(255,86,38,.32), transparent 50%), linear-gradient(180deg, #2a0f06 0%, #1a0703 60%, #2a0f06 100%); }
+.mars-threads { position: fixed !important; inset: 0 !important; z-index: -2 !important; opacity: .9; mix-blend-mode: screen; pointer-events: none; }
+.mars-storm { position: fixed; inset: 0; z-index: 50; pointer-events: none; background: linear-gradient(90deg, rgba(255,200,150,.15) 0%, rgba(255,150,80,.45) 30%, rgba(255,100,60,.35) 70%, rgba(255,200,150,.15) 100%); filter: blur(2px); animation: marsStorm 1.5s ease-in-out infinite; }
+@keyframes marsStorm { from { transform: translateX(-15%); opacity: .6 } to { transform: translateX(15%); opacity: 1 } }
+.mars-game > .mars-header, .mars-game > .mars-resources, .mars-game > .mars-board, .mars-game > .mars-overlay, .mars-game > .mars-footer, .mars-game > .mars-storm { position: relative; z-index: 1; }
+.mars-header { display: flex; justify-content: space-between; gap: 18px; flex-wrap: wrap; align-items: flex-end; }
+.mars-eyebrow { font-size: 11px; letter-spacing: .4em; color: rgba(255,195,130,.85); margin: 0 0 6px; text-transform: uppercase; }
+.mars-title { font-size: clamp(28px, 4vw, 44px); margin: 0; font-weight: 800; color: #ffd5a8; text-shadow: 0 4px 24px rgba(0,0,0,.45); display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.mars-sol { color: #ffb077; }
+.mars-tagline { margin: 10px 0 0; max-width: 720px; color: #e2d2c5; font-size: 15px; line-height: 1.7; }
+.mars-tagline strong { color: #ffb077; }
+.mars-phase { background: rgba(0,0,0,.45); border: 1px solid rgba(255,200,150,.2); border-radius: 14px; padding: 12px 16px; font-size: 14px; backdrop-filter: blur(8px); min-width: 180px; }
+.mars-phase-bar { margin: 8px 0; height: 6px; border-radius: 6px; background: rgba(255,255,255,.1); overflow: hidden; }
+.mars-phase-bar span { display: block; height: 100%; width: 50%; background: linear-gradient(90deg, #ff9050, #ffb077); animation: phaseTick 6.5s linear infinite; }
+@keyframes phaseTick { from { width: 0 } to { width: 100% } }
+.mars-command-strip { display: grid; gap: 12px; grid-template-columns: 1fr; }
+@media (min-width: 900px) { .mars-command-strip { grid-template-columns: repeat(3, 1fr); } }
+.mars-command-card { border: 1px solid rgba(255,200,150,.16); background: rgba(0,0,0,.38); border-radius: 16px; padding: 14px 16px; backdrop-filter: blur(8px); }
+.mars-command-card--goal { border-color: rgba(255,176,119,.42); background: rgba(255,145,80,.12); }
+.mars-command-card__label { display: inline-flex; margin-bottom: 8px; font-size: 11px; letter-spacing: .16em; text-transform: uppercase; color: rgba(255,195,130,.82); }
+.mars-command-card strong { display: block; color: #fff2de; font-size: 15px; line-height: 1.55; }
+.mars-command-card p { margin: 8px 0 0; color: #d9c1ad; font-size: 13px; line-height: 1.6; }
+.mars-resources { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+@media (min-width: 640px) { .mars-resources { grid-template-columns: repeat(3, 1fr); } }
+@media (min-width: 960px) { .mars-resources { grid-template-columns: repeat(6, 1fr); } }
+.mars-resource { border: 1px solid rgba(255,200,150,.15); background: rgba(0,0,0,.35); border-radius: 14px; padding: 12px; backdrop-filter: blur(8px); }
+.mars-resource.is-danger { border-color: rgba(255,90,90,.7); background: rgba(255,80,60,.15); animation: dangerPulse 1.2s ease-in-out infinite; }
+@keyframes dangerPulse { 0%,100% { box-shadow: 0 0 0 0 rgba(255,90,90,.45); } 50% { box-shadow: 0 0 0 8px rgba(255,90,90,0); } }
+.mars-resource-top { display: flex; align-items: center; justify-content: space-between; font-size: 14px; }
+.mars-resource-top strong { font-family: 'Consolas', 'Menlo', monospace; font-size: 18px; color: #fff; }
+.mars-resource-bar { height: 5px; margin-top: 8px; background: rgba(255,255,255,.1); border-radius: 5px; overflow: hidden; }
+.mars-resource-bar span { display: block; height: 100%; transition: width .4s ease; }
+.bar-good { background: linear-gradient(90deg, #6dd5fa, #2196f3); }
+.bar-danger { background: linear-gradient(90deg, #ff7373, #ff3b3b); }
+.mars-board { display: grid; gap: 20px; grid-template-columns: 1fr; }
+@media (min-width: 960px) { .mars-board { grid-template-columns: 2fr 1fr; } }
+.mars-facilities { background: rgba(0,0,0,.45); border: 1px solid rgba(255,200,150,.15); border-radius: 18px; padding: 22px; backdrop-filter: blur(8px); }
+.mars-facilities h2 { margin: 0 0 12px; }
+.mars-facility-grid { display: grid; gap: 14px; grid-template-columns: 1fr; }
+@media (min-width: 600px) { .mars-facility-grid { grid-template-columns: 1fr 1fr; } }
+.mars-facility { text-align: left; border: 1px solid rgba(255,200,150,.15); background: rgba(0,0,0,.35); border-radius: 14px; padding: 14px 16px; color: inherit; cursor: pointer; transition: border-color .2s ease, transform .15s ease, background .2s ease; font-family: inherit; }
+.mars-facility:hover:not(:disabled) { border-color: rgba(255,176,119,.7); background: rgba(255,150,80,.12); transform: translateY(-2px); }
+.mars-facility:disabled { cursor: not-allowed; opacity: .85; }
+.mars-facility.is-done { border-color: rgba(80,220,140,.7); background: rgba(40,180,110,.12); }
+.mars-facility.is-blocked { opacity: .55; }
+.mars-facility-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
+.mars-facility-head h3 { margin: 0; font-size: 16px; }
+.mars-facility-head span { font-size: 12px; color: #ffb077; }
+.mars-facility-short { margin: 0 0 6px; color: #fff; font-size: 14px; }
+.mars-facility-flavor { margin: 0 0 12px; color: #d8c1b0; font-size: 12px; line-height: 1.55; }
+.mars-facility-cost { display: flex; flex-wrap: wrap; gap: 6px; font-size: 12px; }
+.mars-facility-cost span { background: rgba(255,255,255,.08); padding: 3px 8px; border-radius: 999px; }
+.mars-rules { margin-top: 18px; background: rgba(0,0,0,.5); border: 1px solid rgba(255,200,150,.15); border-radius: 14px; padding: 14px 18px; font-size: 14px; line-height: 1.7; }
+.mars-rules h3 { margin: 0 0 8px; color: #ffb077; font-size: 15px; }
+.mars-rules ul { margin: 0; padding-left: 18px; }
+.mars-rules strong { color: #fff; }
+.mars-tip { margin: 10px 0 0; color: #d6b9a4; font-size: 13px; }
+.mars-side { display: flex; flex-direction: column; gap: 16px; }
+.mars-card { background: rgba(0,0,0,.45); border: 1px solid rgba(255,200,150,.15); border-radius: 18px; padding: 18px; backdrop-filter: blur(8px); }
+.mars-card h3 { margin: 0 0 12px; color: #ffb077; font-size: 14px; }
+.mars-source-link { display: inline-block; margin-top: 8px; font-size: 12px; color: #b8dcff; text-decoration: underline; }
+.mars-nasa-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
+.mars-nasa-list li { display: grid; grid-template-columns: 64px 1fr; gap: 10px; align-items: center; padding: 8px; border-radius: 10px; background: rgba(255,255,255,.04); }
+.mars-nasa-list img { width: 64px; height: 64px; object-fit: cover; border-radius: 8px; background: #2a0f06; }
+.mars-nasa-fallback { width: 64px; height: 64px; border-radius: 8px; background: #2a0f06; display: flex; align-items: center; justify-content: center; font-size: 28px; color: #ffb077; }
+.mars-nasa-meta { display: flex; flex-direction: column; gap: 4px; font-size: 13px; }
+.mars-nasa-meta strong { color: #fff; }
+.mars-nasa-meta span { color: #cdb8a6; line-height: 1.5; }
+.mars-nasa-meta a { color: #b8dcff; font-size: 12px; text-decoration: underline; }
+.mars-log { list-style: none; padding: 0; margin: 0; font-size: 13px; display: flex; flex-direction: column; gap: 6px; }
+.mars-log li { padding: 8px 10px; border-radius: 10px; }
+.mars-log li.muted { color: #988273; }
+.mars-log li.tone-good { background: rgba(60,200,130,.12); color: #aaf2c8; }
+.mars-log li.tone-bad  { background: rgba(255,90,90,.12); color: #ffb0b0; }
+.mars-log li.tone-info { background: rgba(255,255,255,.06); color: #e6d3c3; }
+.mars-overlay { position: fixed; inset: 0; background: rgba(0,0,0,.7); display: flex; align-items: center; justify-content: center; z-index: 100; padding: 24px; backdrop-filter: blur(4px); }
+.mars-overlay-card { background: #2a1208; border: 1px solid rgba(255,200,150,.25); border-radius: 22px; padding: 32px; width: min(100%, 620px); text-align: center; box-shadow: 0 20px 60px rgba(0,0,0,.5); }
+.mars-overlay-card.is-win { background: radial-gradient(circle at top, rgba(78,203,122,.14), transparent 42%), #221208; }
+.mars-overlay-card h2 { font-size: 28px; margin: 0 0 14px; }
+.mars-overlay-copy { margin: 0; color: #f4e8da; line-height: 1.75; }
+.mars-overlay-badge { display: inline-flex; margin-top: 16px; padding: 8px 14px; border-radius: 999px; background: rgba(80,220,140,.12); border: 1px solid rgba(80,220,140,.26); color: #bff2d2; font-size: 13px; }
+.mars-overlay-scoregrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 18px; }
+.mars-overlay-score { border: 1px solid rgba(255,200,150,.16); background: rgba(255,255,255,.04); border-radius: 14px; padding: 14px 12px; text-align: left; }
+.mars-overlay-score span { display: block; color: #cdb8a6; font-size: 12px; }
+.mars-overlay-score strong { display: block; margin-top: 6px; color: #fff7e6; font-size: 20px; }
+.mars-overlay-highlights { display: grid; gap: 10px; margin-top: 18px; text-align: left; }
+.mars-overlay-highlight { padding: 10px 12px; border-radius: 12px; background: rgba(255,255,255,.04); color: #e8dacb; line-height: 1.6; }
+.tone-good { color: #7ee8ad; }
+.tone-bad  { color: #ff8b8b; }
+.mars-overlay-actions { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin-top: 20px; }
+.mars-restart { margin-top: 0; background: #ff9050; color: #1a0703; font-weight: 700; border: none; padding: 10px 26px; border-radius: 999px; cursor: pointer; font-size: 15px; font-family: inherit; transition: background .2s ease, transform .15s ease; }
+.mars-restart:hover { background: #ffb077; transform: translateY(-2px); }
+.mars-overlay-link { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 18px; border-radius: 999px; border: 1px solid rgba(255,255,255,.16); background: rgba(255,255,255,.05); color: #fff4df; font-size: 14px; text-decoration: none; }
+.mars-overlay-link--button { cursor: pointer; font-family: inherit; }
+.mars-footer { margin-top: auto; text-align: center; color: rgba(255,220,200,.55); font-size: 12px; }
+
+.mars-game--repair .mars-repair-stage { position: relative; z-index: 1; height: min(62vh, 520px); border-radius: 18px; overflow: hidden; box-shadow: 0 18px 46px rgba(0,0,0,.42); }
+.mars-game--repair .mars-header { z-index: 2; }
+.mars-facilities--repair { min-height: 520px; }
+.mars-repair-grid { display: grid; gap: 14px; grid-template-columns: 1fr; }
+@media (min-width: 680px) { .mars-repair-grid { grid-template-columns: repeat(3, 1fr); } }
+.mars-repair-card { border: 1px solid rgba(255,200,150,.16); background: rgba(0,0,0,.34); border-radius: 14px; padding: 14px 16px; transition: transform .15s ease, border-color .2s ease, background .2s ease; }
+.mars-repair-card.is-active { border-color: rgba(255,213,168,.72); background: rgba(255,170,110,.12); transform: translateY(-2px); }
+.mars-repair-card.is-done { border-color: rgba(80,220,140,.6); background: rgba(40,180,110,.12); }
+.mars-repair-card.is-next { border-color: rgba(125,228,255,.55); box-shadow: 0 0 0 1px rgba(125,228,255,.18) inset; }
+.mars-repair-card__head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 8px; }
+.mars-repair-card__head h3 { margin: 0; font-size: 16px; }
+.mars-repair-card__head span { color: #ffb077; font-size: 12px; }
+.mars-repair-card__short { margin: 0 0 8px; color: #fff; font-size: 14px; }
+.mars-repair-card__detail { margin: 0; color: #d6b9a4; font-size: 12px; line-height: 1.55; }
+.mars-repair-hint { margin: 0; color: #fff3df; font-size: 14px; line-height: 1.7; }
+.mars-mini-checklist { display: grid; gap: 8px; margin-top: 14px; }
+.mars-mini-checklist__item { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 12px; background: rgba(255,255,255,.04); color: #ecd7c4; }
+.mars-mini-checklist__item span { width: 18px; text-align: center; color: #ffcf9b; font-weight: 700; }
+.mars-mini-checklist__item strong { font-size: 13px; }
+.mars-mini-checklist__item.is-next { background: rgba(125,228,255,.1); color: #effbff; }
+.mars-mini-checklist__item.is-done { background: rgba(80,220,140,.1); color: #b6f4d0; }
+@media (max-width: 560px) { .mars-overlay-scoregrid { grid-template-columns: 1fr; } .mars-overlay-actions { flex-direction: column; } }
+
+.mars-game--pure { max-width: none; padding: 0; gap: 0; }
+.mars-game--pure .mars-repair-stage--full { position: relative; z-index: 1; height: 100vh; border-radius: 0; overflow: hidden; box-shadow: none; }
+.mars-pure-hud { position: fixed; top: 22px; right: 24px; z-index: 20; display: flex; gap: 10px; pointer-events: none; }
+.mars-pure-chip { padding: 10px 14px; border-radius: 999px; background: rgba(0,0,0,.48); border: 1px solid rgba(255,200,150,.18); color: #fff3df; backdrop-filter: blur(10px); font-size: 13px; }
+.mars-repair-prompt { position: fixed; left: 50%; bottom: 30px; transform: translateX(-50%); z-index: 20; min-width: 300px; max-width: 420px; padding: 16px 18px; border-radius: 18px; background: rgba(0,0,0,.52); border: 1px solid rgba(255,200,150,.22); backdrop-filter: blur(10px); text-align: center; }
+.mars-repair-prompt__title { color: #ffd5a8; font-size: 18px; font-weight: 700; }
+.mars-repair-prompt__text { margin-top: 6px; color: #fff3df; font-size: 14px; }
+.mars-repair-prompt__progresshead { margin-top: 14px; display: flex; align-items: center; justify-content: space-between; color: #fff3df; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; }
+.mars-repair-prompt__progresshead strong { color: #7de4ff; font-size: 14px; }
+.mars-repair-prompt__bar { height: 8px; margin-top: 14px; border-radius: 999px; background: rgba(255,255,255,.08); overflow: hidden; }
+.mars-repair-prompt__bar span { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, #7de4ff, #ffb077); box-shadow: 0 0 18px rgba(125,228,255,.4); transition: width .08s linear; }
+.mars-repair-prompt__time { margin-top: 8px; color: #d6b9a4; font-size: 12px; }

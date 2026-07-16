@@ -1,0 +1,7 @@
+.mars3d-layer { position: absolute; inset: 0; z-index: 0; }
+.mars3d-layer > div, .mars3d-layer canvas { width: 100% !important; height: 100% !important; display: block; }
+.mars3d-entry { pointer-events: none; opacity: 0.95; }
+.mars3d-entry canvas { pointer-events: auto; }
+.mars3d-landing { pointer-events: none; }
+.mars3d-build { pointer-events: auto; opacity: 0.85; }
+.mars3d-build canvas { pointer-events: auto; }

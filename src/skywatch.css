@@ -1,0 +1,292 @@
+.skywatch-page {
+  background:
+    linear-gradient(180deg, rgba(4, 6, 15, 0.38) 0%, rgba(4, 6, 15, 0.84) 100%),
+    url('/nasa-skywatch-bg.png') center center / cover no-repeat,
+    #040814;
+}
+
+.skywatch-main {
+  padding-top: 6px;
+}
+
+.skywatch-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+  gap: 28px;
+  align-items: stretch;
+}
+
+.skywatch-hero__copy,
+.skywatch-window,
+.skywatch-checklist,
+.skywatch-gear,
+.skywatch-target-card,
+.skywatch-tip-card {
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(10, 18, 37, 0.56);
+  backdrop-filter: blur(18px);
+  box-shadow: 0 26px 60px rgba(2, 6, 23, 0.42);
+}
+
+.skywatch-hero__copy {
+  border-radius: 32px;
+  padding: 34px;
+}
+
+.skywatch-lunar-card {
+  margin-top: 24px;
+  padding: 18px 20px;
+  border-radius: 22px;
+  background: linear-gradient(180deg, rgba(134, 164, 255, 0.12), rgba(255, 255, 255, 0.04));
+  border: 1px solid rgba(159, 182, 255, 0.22);
+}
+
+.skywatch-lunar-card__top,
+.skywatch-lunar-card__row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.skywatch-lunar-card__top span,
+.skywatch-lunar-card__row span {
+  color: rgba(221, 230, 255, 0.72);
+  font-size: 13px;
+  letter-spacing: 0.08em;
+}
+
+.skywatch-lunar-card__top strong,
+.skywatch-lunar-card__row b {
+  color: #ffffff;
+  font-size: 16px;
+}
+
+.skywatch-lunar-card__row {
+  margin-top: 10px;
+}
+
+.skywatch-lunar-card__tips {
+  margin-top: 14px;
+  display: grid;
+  gap: 8px;
+}
+
+.skywatch-lunar-card__tips p {
+  margin: 0;
+  color: rgba(235, 241, 255, 0.88);
+  line-height: 1.75;
+}
+
+.skywatch-hero__visual {
+  min-height: 420px;
+}
+
+.skywatch-window {
+  position: relative;
+  height: 100%;
+  min-height: 420px;
+  border-radius: 32px;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 70% 18%, rgba(255,255,255,0.18), transparent 12%),
+    radial-gradient(circle at 58% 22%, rgba(255,255,255,0.1), transparent 9%),
+    radial-gradient(circle at 22% 30%, rgba(255,255,255,0.08), transparent 8%),
+    linear-gradient(180deg, rgba(3, 8, 26, 0.3) 0%, rgba(3, 8, 26, 0.7) 100%);
+}
+
+.skywatch-window::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(125deg, rgba(255,255,255,0.1), transparent 32%, transparent 68%, rgba(255,255,255,0.05));
+  pointer-events: none;
+}
+
+.skywatch-window__moon {
+  position: absolute;
+  left: 14%;
+  top: 16%;
+  width: 118px;
+  height: 118px;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 34% 34%, #fff7e6 0%, #ddd4c7 54%, #a79b90 100%);
+  box-shadow: 0 0 48px rgba(255, 240, 205, 0.18);
+}
+
+.skywatch-window__venus,
+.skywatch-window__jupiter {
+  position: absolute;
+  border-radius: 50%;
+}
+
+.skywatch-window__venus {
+  right: 22%;
+  top: 24%;
+  width: 26px;
+  height: 26px;
+  background: radial-gradient(circle at 30% 30%, #ffe4ba, #f0a95e 72%, #8b4d1e 100%);
+  box-shadow: 0 0 18px rgba(255, 186, 112, 0.42);
+}
+
+.skywatch-window__jupiter {
+  right: 14%;
+  top: 34%;
+  width: 34px;
+  height: 34px;
+  background: radial-gradient(circle at 30% 30%, #ffe8cf, #d8a06e 68%, #7c5137 100%);
+  box-shadow: 0 0 18px rgba(255, 206, 160, 0.28);
+}
+
+.skywatch-window__line {
+  position: absolute;
+  width: 2px;
+  background: linear-gradient(180deg, rgba(255,255,255,0.28), rgba(255,255,255,0));
+  transform-origin: top center;
+}
+
+.skywatch-window__line--a {
+  left: 50%;
+  top: 50%;
+  height: 84px;
+  transform: rotate(-32deg);
+}
+
+.skywatch-window__line--b {
+  left: 50%;
+  top: 50%;
+  height: 96px;
+  transform: rotate(18deg);
+}
+
+.skywatch-window__line--c {
+  left: 50%;
+  top: 50%;
+  height: 68px;
+  transform: rotate(74deg);
+}
+
+.skywatch-window__label {
+  position: absolute;
+  font-size: 13px;
+  color: #fff3df;
+  background: rgba(8, 12, 24, 0.6);
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 999px;
+  padding: 8px 12px;
+}
+
+.skywatch-window__label--moon { left: 11%; top: 47%; }
+.skywatch-window__label--venus { right: 17%; top: 48%; }
+.skywatch-window__label--triangle { left: 38%; bottom: 16%; }
+
+.skywatch-callouts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 28px;
+}
+
+.skywatch-callout {
+  border-radius: 18px;
+  padding: 16px 18px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.skywatch-callout strong {
+  display: block;
+  color: #9fb6ff;
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  margin-bottom: 8px;
+}
+
+.skywatch-callout span {
+  color: #ffffff;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.skywatch-target-grid,
+.skywatch-prep-grid {
+  display: grid;
+  gap: 18px;
+}
+
+.skywatch-target-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.skywatch-target-card,
+.skywatch-checklist,
+.skywatch-gear,
+.skywatch-tip-card {
+  border-radius: 24px;
+  padding: 24px;
+}
+
+.skywatch-band {
+  padding-top: 10px;
+}
+
+.skywatch-prep-grid {
+  grid-template-columns: 1.1fr 0.9fr;
+}
+
+.skywatch-checklist h3,
+.skywatch-gear h3 {
+  margin: 0 0 14px;
+  color: #ffffff;
+  font-size: 22px;
+}
+
+.skywatch-checklist ul {
+  margin: 0;
+  padding-left: 20px;
+  color: rgba(221, 230, 255, 0.84);
+  line-height: 1.9;
+}
+
+.skywatch-gear-list {
+  display: grid;
+  gap: 14px;
+}
+
+.skywatch-gear-item {
+  padding: 14px 16px;
+  border-radius: 18px;
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.08);
+}
+
+.skywatch-gear-item strong {
+  display: block;
+  color: #ffffff;
+  margin-bottom: 6px;
+}
+
+.skywatch-gear-item span {
+  color: rgba(221, 230, 255, 0.76);
+  line-height: 1.7;
+}
+
+.skywatch-tip-list {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+@media (max-width: 1024px) {
+  .skywatch-hero,
+  .skywatch-target-grid,
+  .skywatch-prep-grid,
+  .skywatch-tip-list {
+    grid-template-columns: 1fr;
+  }
+
+  .skywatch-callouts {
+    grid-template-columns: 1fr;
+  }
+}

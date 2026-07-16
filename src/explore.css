@@ -1,0 +1,290 @@
+﻿.explore-page {
+  position: fixed;
+  inset: 0;
+  background: #04060f;
+  overflow: hidden;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  color: #e8efff;
+}
+
+.explore-canvas {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+.explore-canvas canvas {
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+}
+
+/* ====== 座舱框架 ====== */
+.explore-cockpit {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.explore-cockpit__top,
+.explore-cockpit__bottom,
+.explore-cockpit__left,
+.explore-cockpit__right {
+  position: absolute;
+  background: linear-gradient(180deg, rgba(8, 12, 24, 0.92), rgba(4, 6, 15, 0.98));
+  border: 1px solid rgba(120, 150, 220, 0.18);
+}
+
+.explore-cockpit__top {
+  top: 0; left: 0; right: 0; height: 80px;
+  border-top: none; border-left: none; border-right: none;
+  box-shadow: 0 6px 30px rgba(0, 0, 0, 0.6);
+}
+.explore-cockpit__bottom {
+  bottom: 0; left: 0; right: 0; height: 140px;
+  border-bottom: none; border-left: none; border-right: none;
+  box-shadow: 0 -6px 30px rgba(0, 0, 0, 0.6);
+}
+.explore-cockpit__left {
+  top: 80px; bottom: 140px; left: 0; width: 40px;
+  border-left: none; border-top: none; border-bottom: none;
+}
+.explore-cockpit__right {
+  top: 80px; bottom: 140px; right: 0; width: 40px;
+  border-right: none; border-top: none; border-bottom: none;
+}
+
+/* 座舱四角(科技感线条) */
+.explore-cockpit__corner {
+  position: absolute;
+  width: 32px; height: 32px;
+  border: 1px solid #66ccff;
+  opacity: 0.6;
+}
+.explore-cockpit__corner--tl { top: 88px; left: 48px; border-right: none; border-bottom: none; }
+.explore-cockpit__corner--tr { top: 88px; right: 48px; border-left: none; border-bottom: none; }
+.explore-cockpit__corner--bl { bottom: 148px; left: 48px; border-right: none; border-top: none; }
+.explore-cockpit__corner--br { bottom: 148px; right: 48px; border-left: none; border-top: none; }
+
+/* ====== 顶部 header ====== */
+.explore-header {
+  position: absolute;
+  top: 20px; left: 60px; right: 60px;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  font-size: 13px;
+  pointer-events: none;
+}
+
+.explore-back {
+  color: #9fb6ff;
+  text-decoration: none;
+  padding: 8px 14px;
+  border: 1px solid rgba(120, 150, 220, 0.3);
+  border-radius: 999px;
+  background: rgba(8, 12, 24, 0.7);
+  backdrop-filter: blur(10px);
+  pointer-events: auto;
+}
+.explore-back:hover { color: #fff; border-color: #ffd369; }
+
+.explore-title {
+  color: #fff;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-shadow: 0 0 12px rgba(120, 180, 255, 0.5);
+}
+
+.explore-status {
+  color: #6fdc8c;
+  font-family: 'JetBrains Mono', 'Menlo', monospace;
+  font-size: 12px;
+  padding: 6px 12px;
+  background: rgba(8, 12, 24, 0.6);
+  border-radius: 6px;
+  border: 1px solid rgba(111, 220, 140, 0.25);
+  max-width: 480px;
+  text-align: right;
+}
+
+/* ====== HUD 通用 ====== */
+.explore-hud {
+  position: absolute;
+  z-index: 3;
+  background: rgba(8, 12, 24, 0.65);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(120, 150, 220, 0.25);
+  border-radius: 10px;
+  padding: 12px 14px;
+  font-family: 'JetBrains Mono', 'Menlo', monospace;
+  font-size: 12px;
+  color: #c5d2f0;
+  min-width: 180px;
+}
+
+.explore-hud__label {
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #9fb6ff;
+  margin-bottom: 8px;
+}
+
+.explore-hud__line {
+  line-height: 1.8;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+
+.explore-hud__line--accent {
+  color: #ffd369;
+  margin-top: 4px;
+  font-weight: 600;
+}
+
+/* 左上:坐标 */
+.explore-hud--coords { top: 100px; left: 60px; }
+
+/* 右上:任务进度 */
+.explore-hud--missions {
+  top: 100px;
+  right: 60px;
+  min-width: 260px;
+}
+
+.explore-hud__planets {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.explore-hud__planet {
+  width: 26px; height: 26px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 11px;
+  font-weight: 700;
+  color: rgba(0, 0, 0, 0.6);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  opacity: 0.35;
+  filter: grayscale(0.7);
+  transition: all 0.3s ease;
+}
+
+.explore-hud__planet.is-explored {
+  opacity: 1;
+  filter: none;
+  transform: scale(1.1);
+  box-shadow: 0 0 12px rgba(255, 211, 105, 0.5);
+  color: #fff;
+  text-shadow: 0 0 4px rgba(0, 0, 0, 0.8);
+}
+
+/* 右下:按键提示 */
+.explore-hud--keys {
+  bottom: 160px;
+  right: 60px;
+  min-width: 180px;
+}
+
+kbd {
+  display: inline-block;
+  padding: 2px 6px;
+  font-family: inherit;
+  font-size: 11px;
+  background: rgba(120, 150, 220, 0.15);
+  border: 1px solid rgba(120, 150, 220, 0.3);
+  border-radius: 4px;
+  color: #9fb6ff;
+  margin: 0 2px;
+}
+
+/* ====== 通讯面板(左下) ====== */
+.explore-comm {
+  position: absolute;
+  z-index: 3;
+  bottom: 160px;
+  left: 60px;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  max-width: 460px;
+  padding: 14px 18px;
+  background: rgba(8, 12, 24, 0.75);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(102, 204, 255, 0.3);
+  border-radius: 12px;
+  box-shadow: 0 0 24px rgba(102, 204, 255, 0.15);
+  animation: commAppear 0.6s ease;
+}
+
+@keyframes commAppear {
+  0% { opacity: 0; transform: translateY(12px) scale(0.96); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.explore-comm__icon {
+  font-size: 22px;
+  filter: drop-shadow(0 0 6px rgba(102, 204, 255, 0.6));
+  animation: commPing 2s ease-in-out infinite;
+}
+
+@keyframes commPing {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+.explore-comm__body { flex: 1; min-width: 0; }
+
+.explore-comm__label {
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #66ccff;
+  margin-bottom: 4px;
+}
+
+.explore-comm__text {
+  color: #e8efff;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.explore-mars-entry {
+  position: absolute;
+  left: 50%;
+  top: 92px;
+  transform: translateX(-50%);
+  z-index: 4;
+  min-width: 320px;
+  max-width: 520px;
+  padding: 12px 18px;
+  background: rgba(35, 12, 6, 0.82);
+  border: 1px solid rgba(255, 140, 80, 0.45);
+  border-radius: 14px;
+  box-shadow: 0 0 24px rgba(255, 120, 60, 0.18);
+  backdrop-filter: blur(12px);
+  text-align: center;
+  animation: commAppear 0.4s ease;
+}
+
+.explore-mars-entry__title {
+  color: #ffd5a8;
+  font-size: 13px;
+  letter-spacing: 0.12em;
+  margin-bottom: 6px;
+}
+
+.explore-mars-entry__text {
+  color: #fff3df;
+  font-size: 14px;
+  line-height: 1.5;
+}

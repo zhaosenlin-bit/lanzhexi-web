@@ -1,0 +1,13 @@
+﻿.mars-flow { position: relative; padding-bottom: 40px; }
+.mars-flow-stage-tag { position: fixed; top: 18px; right: 24px; z-index: 80; padding: 6px 14px; border-radius: 999px; background: rgba(0,0,0,.6); border: 1px solid rgba(255,200,150,.3); font-size: 12px; letter-spacing: .25em; color: #ffb077; backdrop-filter: blur(8px); }
+.mars-flow-actions { display: flex; gap: 12px; justify-content: center; margin-top: 12px; }
+.mars-flow-btn { padding: 10px 22px; border-radius: 999px; border: none; cursor: pointer; font-family: inherit; font-size: 14px; font-weight: 700; transition: transform .15s ease, background .2s ease; background: #ff9050; color: #1a0703; }
+.mars-flow-btn:hover { transform: translateY(-2px); background: #ffb077; }
+.mars-flow-btn--alt { background: #ffd5a8; }
+.mars-flow-btn--ghost { background: transparent; color: #ffb077; border: 1px solid rgba(255,176,119,.5); }
+.mars-flow-progress { position: fixed; left: 50%; bottom: 18px; transform: translateX(-50%); display: flex; gap: 14px; padding: 8px 16px; border-radius: 999px; background: rgba(0,0,0,.55); border: 1px solid rgba(255,200,150,.2); font-size: 12px; color: #d8c1b0; backdrop-filter: blur(8px); z-index: 80; }
+.mars-flow-progress span { letter-spacing: .15em; padding: 2px 6px; border-radius: 6px; }
+.mars-flow-progress .on { background: rgba(255,150,80,.2); color: #ffd5a8; }
+.mars-flow-progress .done { color: #aaf2c8; }
+.mars-flow-home { position: fixed; top: 18px; left: 24px; z-index: 80; padding: 8px 14px; border-radius: 999px; background: rgba(0,0,0,.6); border: 1px solid rgba(255,200,150,.3); font-size: 13px; color: #ffd5a8; text-decoration: none; backdrop-filter: blur(8px); transition: transform .15s ease, background .2s ease, color .2s ease; }
+.mars-flow-home:hover { transform: translateY(-1px); background: rgba(35,12,6,.86); color: #fff3df; }

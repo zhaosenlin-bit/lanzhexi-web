@@ -1,0 +1,54 @@
+﻿.mars-landing { position: relative; min-height: 100vh; color: #fff8ec; padding: 24px 24px 80px; display: flex; flex-direction: column; gap: 18px; align-items: center; max-width: 1080px; margin: 0 auto; font-family: 'Microsoft YaHei','PingFang SC','Segoe UI',sans-serif; }
+.mars-landing.is-crash .mars-landing-canvas { animation: shake .4s linear; filter: hue-rotate(-30deg) saturate(1.4); }
+.mars-landing.is-landed .mars-landing-canvas { box-shadow: 0 0 60px rgba(120,220,140,.4); }
+@keyframes shake { 0%,100%{transform:translateX(0)} 25%{transform:translateX(-6px)} 75%{transform:translateX(6px)} }
+.mars-landing-bg { position: fixed; inset: 0; z-index: -3; background: radial-gradient(circle at 50% 70%, rgba(255,86,38,.18), transparent 55%), linear-gradient(180deg, #150603 0%, #2a0f06 100%); }
+.mars-landing-hud { display: grid; grid-template-columns: repeat(5, minmax(60px, 1fr)); gap: 10px; width: min(960px, 100%); }
+.mars-landing-hud-block { background: rgba(0,0,0,.55); border: 1px solid rgba(255,200,150,.2); border-radius: 12px; padding: 10px 14px; backdrop-filter: blur(8px); display: flex; flex-direction: column; gap: 4px; }
+.mars-landing-hud-block span { font-size: 11px; color: rgba(255,220,200,.7); letter-spacing: .25em; }
+.mars-landing-hud-block strong { font-family: 'Consolas','Menlo',monospace; font-size: 18px; color: #fff; }
+.mars-landing-hud-block.warn { border-color: rgba(255,80,80,.6); animation: warn 1s ease-in-out infinite; }
+.mars-landing-hud-block.warn strong { color: #ffb0b0; }
+@keyframes warn { 0%,100% { box-shadow: 0 0 0 0 rgba(255,80,80,.4); } 50% { box-shadow: 0 0 0 6px rgba(255,80,80,0); } }
+.mars-landing-canvas { width: min(960px, 100%); height: auto; aspect-ratio: 16/9; border-radius: 18px; border: 1px solid rgba(255,200,150,.25); box-shadow: 0 20px 50px rgba(0,0,0,.5); background: #100603; }
+.mars-landing-controls { display: flex; flex-wrap: wrap; gap: 16px; font-size: 13px; color: #d8c1b0; }
+.mars-landing-controls kbd { background: rgba(255,255,255,.1); padding: 2px 8px; border-radius: 6px; font-family: 'Consolas','Menlo',monospace; color: #ffb077; margin-right: 4px; }
+.mars-landing-banner { padding: 12px 22px; border-radius: 999px; font-size: 14px; backdrop-filter: blur(8px); }
+.mars-landing-banner--bad { background: rgba(255,80,80,.18); color: #ffb0b0; border: 1px solid rgba(255,80,80,.4); }
+.mars-landing-banner--good { background: rgba(80,220,140,.2); color: #aaf2c8; border: 1px solid rgba(80,220,140,.4); }
+
+.mars-landing { perspective: 900px; }
+.mars-landing-hud { position: relative; z-index: 12; }
+.mars-landing-canvas { position: relative; z-index: 6; background: transparent; pointer-events: none; }
+.mars-cockpit-overlay { position: absolute; inset: 0; z-index: 9; pointer-events: none; overflow: hidden; }
+.mars-cockpit-glass { position: absolute; inset: 14.5% 13% 18.5%; border-radius: 26px; background:
+  linear-gradient(115deg, rgba(255,255,255,0.09) 0%, rgba(255,255,255,0.025) 16%, transparent 28%),
+  linear-gradient(180deg, rgba(255,185,140,0.055), rgba(255,255,255,0.015) 35%, rgba(20,8,6,0.06) 100%);
+  box-shadow: inset 0 0 0 1px rgba(255,220,190,0.16), inset 0 -20px 60px rgba(0,0,0,0.08);
+}
+.mars-cockpit-arch { position: absolute; left: 50%; top: 3.5%; width: 34%; height: 14%; transform: translateX(-50%); border-radius: 0 0 999px 999px; background: linear-gradient(180deg, #7b4d2e 0%, #59331f 45%, #2e190f 100%); box-shadow: 0 8px 24px rgba(0,0,0,0.28); }
+.mars-cockpit-arch::after { content: ""; position: absolute; left: 50%; top: 58%; width: 16%; height: 26%; transform: translateX(-50%); border-radius: 999px; background: linear-gradient(180deg, #3d2618, #1f120d); box-shadow: 0 0 18px rgba(255,190,120,0.18); }
+.mars-cockpit-pillar { position: absolute; top: 6%; width: 4.6%; height: 41%; background: linear-gradient(180deg, #6f472e 0%, #4a2c1b 42%, #24140d 100%); box-shadow: inset 0 0 0 1px rgba(255,220,180,0.08), 0 12px 24px rgba(0,0,0,0.25); }
+.mars-cockpit-pillar--left { left: 28.2%; transform: rotate(15deg); border-radius: 20px 20px 14px 14px; }
+.mars-cockpit-pillar--right { right: 28.2%; transform: rotate(-15deg); border-radius: 20px 20px 14px 14px; }
+.mars-cockpit-dashboard { position: absolute; left: 50%; bottom: 7.8%; width: 35%; height: 8.8%; transform: translateX(-50%); border-radius: 28px 28px 18px 18px; background: linear-gradient(180deg, #412519 0%, #21130d 100%); box-shadow: inset 0 0 0 1px rgba(255,225,190,0.08), 0 -4px 16px rgba(0,0,0,0.16); }
+.mars-cockpit-dashboard::before { content: ""; position: absolute; left: 10%; right: 10%; top: 18%; height: 12%; border-radius: 999px; background: rgba(255,255,255,0.05); }
+.mars-cockpit-light { position: absolute; top: 38%; width: 12%; height: 18%; border-radius: 999px; box-shadow: 0 0 14px currentColor; }
+.mars-cockpit-light--nav { left: 18%; color: #7de4ff; background: currentColor; }
+.mars-cockpit-light--thruster { left: 44%; color: #53624a; background: currentColor; }
+.mars-cockpit-light--chute { right: 18%; color: #774732; background: currentColor; }
+.mars-cockpit-overlay.is-thrusting .mars-cockpit-light--thruster { color: #ffd060; }
+.mars-cockpit-overlay.has-chute .mars-cockpit-light--chute { color: #ffb077; }
+.mars-cockpit-nose { position: absolute; left: 50%; bottom: 12.2%; width: 16%; height: 8.6%; transform: translateX(-50%); border-radius: 50% 50% 40% 40% / 70% 70% 30% 30%; background: linear-gradient(180deg, #9a6137 0%, #6b3d23 55%, #2d170e 100%); box-shadow: 0 -8px 20px rgba(255,180,120,0.14), 0 18px 24px rgba(0,0,0,0.22); }
+.mars-cockpit-nose::after { content: ""; position: absolute; left: 50%; top: 20%; width: 22%; height: 38%; transform: translateX(-50%); border-radius: 0 0 14px 14px; background: linear-gradient(180deg, #3a2416, #1a0f0a); }
+.mars-cockpit-reticle { position: absolute; left: 50%; top: 50%; width: 84px; height: 84px; transform: translate(-50%, -38%); border-radius: 50%; box-shadow: inset 0 0 0 1px rgba(255,190,140,0.14); }
+.mars-cockpit-reticle::before, .mars-cockpit-reticle::after { content: ""; position: absolute; background: rgba(255,180,120,0.22); }
+.mars-cockpit-reticle::before { left: 50%; top: 8px; bottom: 8px; width: 1px; transform: translateX(-50%); }
+.mars-cockpit-reticle::after { top: 50%; left: 8px; right: 8px; height: 1px; transform: translateY(-50%); }
+.mars-cockpit-reticle span { position: absolute; width: 10px; height: 10px; border-top: 2px solid rgba(255,210,170,0.55); border-left: 2px solid rgba(255,210,170,0.55); }
+.mars-cockpit-reticle span:nth-child(1) { left: 8px; top: 8px; }
+.mars-cockpit-reticle span:nth-child(2) { right: 8px; top: 8px; transform: rotate(90deg); }
+.mars-cockpit-reticle span:nth-child(3) { right: 8px; bottom: 8px; transform: rotate(180deg); }
+.mars-cockpit-reticle span:nth-child(4) { left: 8px; bottom: 8px; transform: rotate(270deg); }
+.mars-landing-controls { position: relative; z-index: 12; }
+.mars-landing-banner { position: relative; z-index: 12; }
